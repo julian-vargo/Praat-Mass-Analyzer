@@ -424,7 +424,18 @@ for file to numberOfFiles
                                 currentWord$ = "--undefined--"
                                 currentWordInterval = Get interval at time: word_tier_number, timePercentile[5]
                                 currentWord$ = Get label of interval: word_tier_number, currentWordInterval
-                                wordNum = wordNum+1
+
+                                #Gets the previous word interval so we know whether to incrament wordNum
+                                if currentInterval > 1
+                                    precedingPhonemeStartTime = Get start point: phone_tier_number, precederNumber
+                                    precedingPhonemeEndTime = Get end point: phone_tier_number, precederNumber
+                                    precedingMidpoint = (precedingPhonemeStartTime + precedingPhonemeEndTime) / 2
+                                    previousWordInterval = Get interval at time: word_tier_number, precedingMidpoint
+                                endif
+
+								if currentWordInterval <> previousWordInterval
+									wordNum = wordNum + 1
+								endif
 								wordID$ = currentFile$ + "_" + string$(wordNum)
                             endif
 
