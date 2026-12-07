@@ -194,7 +194,7 @@ endif
 header$ = "file_name,start_time,end_time,phoneme"
 
 if word_tier_number <> 0
-    header$ = header$ + ",word"
+    header$ = header$ + ",word" + ",word_id"
 endif
 
 if miscellaneous_tier_number <> 0
@@ -368,6 +368,10 @@ for file to numberOfFiles
             plusObject: currentPitchCC
             currentPulses = To PointProcess (cc)
         endif
+        # Create this value so we can give every word a unique ID in a column called word_id. IDs are structured as "file_wordNum"
+		if word_tier_number <> 0
+    			wordNum = 0
+		endif
 
         #Executes a command starting at the first interval and goes all the way up to the final interval on the phonemes/phones tier.
         #The current interval being scanned for is called 'currentInter'
@@ -420,6 +424,8 @@ for file to numberOfFiles
                                 currentWord$ = "--undefined--"
                                 currentWordInterval = Get interval at time: word_tier_number, timePercentile[5]
                                 currentWord$ = Get label of interval: word_tier_number, currentWordInterval
+                                wordNum = wordNum+1
+								wordID$ = currentFile$ + "_" + string$(wordNum)
                             endif
 
                             if miscellaneous_tier_number <> 0
@@ -442,7 +448,7 @@ for file to numberOfFiles
                             results$ = results$ + currentFile$ + "," + thisPhonemeStartTime$ + "," + thisPhonemeEndTime$ + "," + thisPhoneme$
 
                             if word_tier_number <> 0
-                                results$ = results$ + "," + currentWord$
+                                results$ = results$ + "," + currentWord$ + "," + wordID$
                             endif
 
                             if miscellaneous_tier_number <> 0
