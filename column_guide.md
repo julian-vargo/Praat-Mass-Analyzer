@@ -7,6 +7,7 @@
 
 - phoneme = label of the phoneme being analyzed
 - word = label of the word tier at the timestamp of the phoneme being analyzed. Optional.
+- word_id = a unique identifier for each word of the phoneme being analyzed, structured as filename_wordNum. Optional.
 - misc_tier = label of the miscellaneous tier at the timestamp of the phoneme being analyzed. Optional.
 - misc_tier_b = label of the second miscellaneous tier at the timestamp of the phoneme being analyzed. Optional.
 
